@@ -8,12 +8,12 @@
 // ============================================================================
 
 window.FIREBASE_CONFIG = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyB4rvCIPbh_MV0nm9ti8IPPVgr9LcksR_M",
+  authDomain: "Ytaoyuan-minibus.firebaseapp.com",
+  projectId: "taoyuan-minibus",
+  storageBucket: "taoyuan-minibus.firebasestorage.app",
+  messagingSenderId: "Y11385167544",
+  appId: "1:11385167544:web:e179576deada01d2fdde4d"
 };
 
 // Cloud Firestore 儲存集合名稱（可視需要修改）
