@@ -38,6 +38,21 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* 修正 iOS / iPadOS Safari & Chrome 原生日期與時間欄位內建最小寬度導致溢出外框 */
+    input[type="date"],
+    input[type="time"],
+    select {
+      -webkit-appearance: none;
+      appearance: none;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    input[type="date"]::-webkit-date-and-time-value {
+      text-align: left;
+    }
+
     /* 桃小巴亮黃色緞帶效果 */
     .tm-ribbon {
       background: linear-gradient(90deg, #FACC15 0%, #FFD41A 50%, #FACC15 100%);
@@ -101,6 +116,119 @@
       animation: pulseSoft 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
 
+    /* ===================================================================== */
+    /* 桃小巴動態小巴士、抬頭設計感標誌與登入換場動畫                         */
+    /* ===================================================================== */
+    @keyframes tmBusBounce {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      35% { transform: translateY(-2.2px) rotate(-1deg); }
+      70% { transform: translateY(0.8px) rotate(0.7deg); }
+    }
+    @keyframes tmWheelSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes tmRoadScroll {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 20; }
+    }
+    @keyframes tmExhaustPuff {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 0.85; }
+      100% { transform: translate(-11px, -5px) scale(1.45); opacity: 0; }
+    }
+    @keyframes tmHeadlightGlow {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    .tm-bus-body {
+      animation: tmBusBounce 0.68s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .tm-bus-wheel {
+      animation: tmWheelSpin 0.85s linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .tm-bus-road {
+      stroke-dasharray: 6 4;
+      animation: tmRoadScroll 0.5s linear infinite;
+    }
+    .tm-bus-puff-1 {
+      animation: tmExhaustPuff 1.05s ease-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .tm-bus-puff-2 {
+      animation: tmExhaustPuff 1.05s ease-out 0.45s infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .tm-bus-light {
+      animation: tmHeadlightGlow 1.1s ease-in-out infinite;
+    }
+
+    /* 抬頭「桃小巴控管」海報立體設計感＋動態流光字體 */
+    @keyframes tmTitleShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes tmSparkleTwinkle {
+      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.7; }
+      50% { transform: scale(1.25) rotate(18deg); opacity: 1; }
+    }
+    .tm-brand-title-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.15rem 0.65rem 0.2rem 0.55rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 208, 0, 0.22) 100%);
+      border: 1.5px solid rgba(255, 208, 0, 0.55);
+      box-shadow: 0 4px 14px rgba(80, 7, 36, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .tm-brand-title-text {
+      background: linear-gradient(95deg, #FFFFFF 0%, #FFFBEB 28%, #FFD000 50%, #FFFBEB 72%, #FFFFFF 100%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: tmTitleShimmer 3.6s ease-in-out infinite;
+      filter: drop-shadow(0 2px 0 rgba(131, 24, 67, 0.85));
+      letter-spacing: 0.08em;
+    }
+    .tm-sparkle-icon {
+      animation: tmSparkleTwinkle 1.8s ease-in-out infinite;
+    }
+
+    /* 登入後巴士往前行駛換場動畫 */
+    @keyframes tmDriveForward {
+      0% { transform: translateX(-140%) scale(0.95); opacity: 0; }
+      12% { opacity: 1; }
+      55% { transform: translateX(0%) scale(1.03); opacity: 1; }
+      100% { transform: translateX(155%) scale(1.06); opacity: 1; }
+    }
+    @keyframes tmSpeedStreak {
+      0% { transform: translateX(120px); opacity: 0; }
+      30% { opacity: 0.85; }
+      100% { transform: translateX(-260px); opacity: 0; }
+    }
+    @keyframes tmTransitionProgress {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    .tm-transition-bus-drive {
+      animation: tmDriveForward 1.45s cubic-bezier(0.32, 0.04, 0.25, 1) forwards;
+    }
+    .tm-speed-line-1 { animation: tmSpeedStreak 0.75s linear infinite; }
+    .tm-speed-line-2 { animation: tmSpeedStreak 0.58s linear 0.2s infinite; }
+    .tm-speed-line-3 { animation: tmSpeedStreak 0.85s linear 0.35s infinite; }
+    .tm-progress-run {
+      animation: tmTransitionProgress 1.35s ease-out forwards;
+    }
+
     @media print {
       .no-print {
         display: none !important;
@@ -128,16 +256,48 @@
 
       <!-- 桃小巴主視覺標題區 -->
       <div class="text-center space-y-2.5 relative z-10">
-        <!-- 桃小巴迷你巴士 SVG 標誌 -->
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#C81D66] shadow-lg border-4 border-yellow-300 mx-auto">
-          <svg viewBox="0 0 64 64" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="8" y="16" width="48" height="28" rx="8" fill="#FFFFFF"/>
-            <rect x="12" y="21" width="12" height="10" rx="2.5" fill="#FBCFE8"/>
-            <rect x="27" y="21" width="12" height="10" rx="2.5" fill="#FBCFE8"/>
-            <rect x="42" y="21" width="10" height="10" rx="2.5" fill="#FDE047"/>
-            <rect x="8" y="34" width="48" height="5" fill="#FFD000"/>
-            <circle cx="20" cy="46" r="5" fill="#3B1829" stroke="#FFFFFF" stroke-width="2"/>
-            <circle cx="44" cy="46" r="5" fill="#3B1829" stroke="#FFFFFF" stroke-width="2"/>
+        <!-- 桃小巴 8人座休旅車動態 SVG 標誌 -->
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-[#C81D66] shadow-lg border-4 border-yellow-300 mx-auto overflow-hidden">
+          <svg viewBox="0 0 80 60" class="w-[70px] h-[54px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 排氣小煙霧 -->
+            <circle class="tm-bus-puff-1" cx="10" cy="42" r="2.8" fill="#FBCFE8"/>
+            <circle class="tm-bus-puff-2" cx="6" cy="40" r="2" fill="#FDE047"/>
+            <!-- 動態移動路面虛線 -->
+            <line class="tm-bus-road" x1="4" y1="52" x2="76" y2="52" stroke="#FFD000" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- 彈跳行駛 8人座休旅車車身 -->
+            <g class="tm-bus-body">
+              <!-- 流線 MPV 車體輪廓（含斜前擋與短引擎蓋） -->
+              <path d="M13 42 L13 30 Q13 21 20 19 L47 19 Q52 19 56 23 L63 30 Q70 31.5 72 36 L72 41 Q72 44 68 44 L17 44 Q13 44 13 42 Z" fill="#FFFFFF"/>
+              <!-- 尾翼小圓弧與後燈 -->
+              <rect x="12.5" y="32" width="2.5" height="4.5" rx="1" fill="#F472B6"/>
+              <!-- 側窗（後座、中排滑門窗、前座斜窗） -->
+              <path d="M18 23 L30 23 L30 31 L17 31 Q17 25.5 18 23 Z" fill="#FBCFE8"/>
+              <rect x="32.5" y="23" width="12.5" height="8" rx="1.5" fill="#FBCFE8"/>
+              <path d="M47.5 23 L51 23 Q53.5 23 55.5 25.5 L60.5 31 L47.5 31 Z" fill="#FDE047"/>
+              <!-- 亮黃腰帶彩繪 -->
+              <path d="M13 35 L70.5 35 Q71.8 36.2 72 38.5 L13 38.5 Z" fill="#FFD000"/>
+              <!-- 側邊後視鏡與門把細節 -->
+              <ellipse cx="59.5" cy="31.5" rx="2" ry="1.4" fill="#9D174D"/>
+              <rect x="33.5" y="33" width="3" height="1.2" rx="0.6" fill="#C81D66"/>
+              <rect x="48.5" y="33" width="3" height="1.2" rx="0.6" fill="#C81D66"/>
+              <!-- 車頭燈微光 -->
+              <ellipse class="tm-bus-light" cx="69.5" cy="36.5" rx="2.3" ry="1.8" fill="#FEF08A"/>
+              <!-- 輪拱陰影 -->
+              <path d="M18.5 44 A6.5 6.5 0 0 1 31.5 44 Z" fill="#9D174D"/>
+              <path d="M52.5 44 A6.5 6.5 0 0 1 65.5 44 Z" fill="#9D174D"/>
+            </g>
+            <!-- 旋轉後輪 -->
+            <g class="tm-bus-wheel">
+              <circle cx="25" cy="44.5" r="5.3" fill="#3B1829" stroke="#FFFFFF" stroke-width="2"/>
+              <line x1="25" y1="40.8" x2="25" y2="48.2" stroke="#FFD000" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="21.3" y1="44.5" x2="28.7" y2="44.5" stroke="#FFD000" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <!-- 旋轉前輪 -->
+            <g class="tm-bus-wheel">
+              <circle cx="59" cy="44.5" r="5.3" fill="#3B1829" stroke="#FFFFFF" stroke-width="2"/>
+              <line x1="59" y1="40.8" x2="59" y2="48.2" stroke="#FFD000" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="55.3" y1="44.5" x2="62.7" y2="44.5" stroke="#FFD000" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
           </svg>
         </div>
 
@@ -227,10 +387,90 @@
 
       <div class="text-center text-[11px] text-pink-400 font-medium pt-1 flex flex-col items-center gap-1.5">
         <span>桃園市政府交通局｜桃小巴營運控管平台</span>
-        <span id="login-cloud-status" title="請於 firebase-config.js 填入 Firebase 設定以啟用雲端同步" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#9D174D] border border-pink-200">
+        <span id="login-cloud-status" title="請於 Firebase 設定填入 API Key 以啟用雲端同步" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#9D174D] border border-pink-200">
           <i class="fa-solid fa-hard-drive"></i>
           <span>本機模式</span>
         </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BUS DRIVING TRANSITION OVERLAY (登入後巴士往前行駛換場動畫)            -->
+  <!-- ===================================================================== -->
+  <div id="bus-transition-overlay" class="fixed inset-0 z-[80] hidden items-center justify-center bg-gradient-to-br from-[#C81D66] via-[#B8195D] to-[#831843] overflow-hidden transition-opacity duration-300 opacity-0">
+    <!-- 背景速度光線 -->
+    <div class="absolute inset-0 pointer-events-none opacity-40">
+      <div class="tm-speed-line-1 absolute top-[26%] left-1/2 w-36 h-1 rounded-full bg-yellow-300"></div>
+      <div class="tm-speed-line-2 absolute top-[44%] left-[60%] w-48 h-1.5 rounded-full bg-pink-200"></div>
+      <div class="tm-speed-line-3 absolute top-[62%] left-[55%] w-28 h-1 rounded-full bg-white"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-xl px-6 text-center space-y-5">
+      <!-- 巴士行駛跑道區 -->
+      <div class="relative h-32 sm:h-36 flex items-center justify-center overflow-hidden">
+        <div id="transition-bus-runner" class="inline-block">
+          <svg viewBox="0 0 160 94" class="w-44 sm:w-52 h-auto drop-shadow-2xl" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 排氣小雲朵 -->
+            <circle class="tm-bus-puff-1" cx="17" cy="63" r="4.8" fill="#FBCFE8"/>
+            <circle class="tm-bus-puff-2" cx="9" cy="59" r="3.2" fill="#FFD000"/>
+            <!-- 前進車頭光束 -->
+            <polygon class="tm-bus-light" points="137,53 158,43 158,69 137,61" fill="#FEF08A" opacity="0.65"/>
+            <!-- 彈跳 8人座休旅車主體 -->
+            <g class="tm-bus-body">
+              <!-- 流線休旅車外殼 -->
+              <path d="M24 64 L24 44 Q24 27 38 24 L90 24 Q100 24 108 31 L123 44 Q136 46 140 54 L140 62 Q140 67 133 67 L31 67 Q24 67 24 64 Z" fill="#FFFFFF" stroke="#FFD000" stroke-width="3"/>
+              <!-- 後尾燈 -->
+              <rect x="23" y="47" width="4.5" height="8" rx="2" fill="#F472B6"/>
+              <!-- 側窗（後排、中排滑門、前排斜擋風） -->
+              <path d="M34 31 L59 31 L59 46 L31 46 Q31 35 34 31 Z" fill="#FBCFE8"/>
+              <rect x="64" y="31" width="25" height="15" rx="2.5" fill="#FBCFE8"/>
+              <path d="M94 31 L101 31 Q105 31 109 35 L119 46 L94 46 Z" fill="#FDE047"/>
+              <!-- 桃小巴亮黃腰帶 -->
+              <path d="M25.5 52 L137.5 52 Q139.2 54.5 139.2 60 L25.5 60 Z" fill="#FFD000"/>
+              <text x="65" y="58.5" fill="#9D174D" font-size="8.5" font-weight="900" font-family="Noto Sans TC, sans-serif">桃小巴</text>
+              <!-- 側邊後視鏡與門把 -->
+              <ellipse cx="117" cy="46.5" rx="3.8" ry="2.6" fill="#9D174D"/>
+              <rect x="66" y="48.5" width="6" height="2" rx="1" fill="#C81D66"/>
+              <rect x="96" y="48.5" width="6" height="2" rx="1" fill="#C81D66"/>
+              <!-- 車頭燈 -->
+              <ellipse cx="135.5" cy="56" rx="4" ry="3" fill="#FEF08A" stroke="#C81D66" stroke-width="1.2"/>
+              <!-- 前後輪拱 -->
+              <path d="M38 67 A12 12 0 0 1 62 67 Z" fill="#9D174D"/>
+              <path d="M104 67 A12 12 0 0 1 128 67 Z" fill="#9D174D"/>
+            </g>
+            <!-- 旋轉後輪 -->
+            <g class="tm-bus-wheel">
+              <circle cx="50" cy="68" r="9.5" fill="#3B1829" stroke="#FFFFFF" stroke-width="3"/>
+              <line x1="50" y1="61" x2="50" y2="75" stroke="#FFD000" stroke-width="2" stroke-linecap="round"/>
+              <line x1="43" y1="68" x2="57" y2="68" stroke="#FFD000" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <!-- 旋轉前輪 -->
+            <g class="tm-bus-wheel">
+              <circle cx="116" cy="68" r="9.5" fill="#3B1829" stroke="#FFFFFF" stroke-width="3"/>
+              <line x1="116" y1="61" x2="116" y2="75" stroke="#FFD000" stroke-width="2" stroke-linecap="round"/>
+              <line x1="109" y1="68" x2="123" y2="68" stroke="#FFD000" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 底部行駛公路線 -->
+        <svg viewBox="0 0 360 12" class="absolute bottom-2 left-0 w-full h-3" preserveAspectRatio="none">
+          <line class="tm-bus-road" x1="0" y1="6" x2="360" y2="6" stroke="#FFD000" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- 換場提示文字與進度條 -->
+      <div class="space-y-2.5">
+        <div class="tm-ribbon inline-block px-6 py-1.5 rounded-full text-sm font-black text-[#78350F] tracking-wider">
+          桃小巴發車中！
+        </div>
+        <div id="transition-welcome-text" class="text-white font-black text-lg sm:text-xl tracking-wide drop-shadow">
+          正在進入桃小巴控管系統...
+        </div>
+        <div class="w-56 sm:w-64 h-2 bg-white/25 rounded-full mx-auto overflow-hidden">
+          <div id="transition-progress-bar" class="h-full bg-[#FFD000] rounded-full w-0"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -242,25 +482,48 @@
     <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5 min-w-0">
       <!-- Left Brand Logo & Identity Badge -->
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white flex items-center justify-center shadow-md border-2 border-[#FFD000] shrink-0">
-          <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="16" width="52" height="28" rx="8" fill="#C81D66"/>
-            <rect x="11" y="21" width="12" height="10" rx="2.5" fill="#FFFFFF"/>
-            <rect x="26" y="21" width="12" height="10" rx="2.5" fill="#FFFFFF"/>
-            <rect x="41" y="21" width="12" height="10" rx="2.5" fill="#FFD000"/>
-            <rect x="6" y="34" width="52" height="4" fill="#FFD000"/>
-            <circle cx="19" cy="46" r="5" fill="#3B1829" stroke="#FFFFFF" stroke-width="2"/>
-            <circle cx="45" cy="46" r="5" fill="#3B1829" stroke="#FFFFFF" stroke-width="2"/>
+        <!-- 登入後最上方動態 8人座休旅車（與登入畫面同款動圖） -->
+        <div class="w-13 h-11 sm:w-14 sm:h-12 rounded-2xl bg-white flex items-center justify-center shadow-md border-2 border-[#FFD000] shrink-0 overflow-hidden px-0.5">
+          <svg viewBox="0 0 80 60" class="w-12 h-10 sm:w-[52px] sm:h-11" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="tm-bus-puff-1" cx="10" cy="42" r="2.6" fill="#F472B6"/>
+            <circle class="tm-bus-puff-2" cx="6" cy="40" r="1.9" fill="#FACC15"/>
+            <line class="tm-bus-road" x1="4" y1="52" x2="76" y2="52" stroke="#F472B6" stroke-width="2.5" stroke-linecap="round"/>
+            <g class="tm-bus-body">
+              <path d="M13 42 L13 30 Q13 21 20 19 L47 19 Q52 19 56 23 L63 30 Q70 31.5 72 36 L72 41 Q72 44 68 44 L17 44 Q13 44 13 42 Z" fill="#C81D66"/>
+              <rect x="12.5" y="32" width="2.5" height="4.5" rx="1" fill="#FBCFE8"/>
+              <path d="M18 23 L30 23 L30 31 L17 31 Q17 25.5 18 23 Z" fill="#FFFFFF"/>
+              <rect x="32.5" y="23" width="12.5" height="8" rx="1.5" fill="#FFFFFF"/>
+              <path d="M47.5 23 L51 23 Q53.5 23 55.5 25.5 L60.5 31 L47.5 31 Z" fill="#FFD000"/>
+              <path d="M13 35 L70.5 35 Q71.8 36.2 72 38.5 L13 38.5 Z" fill="#FFD000"/>
+              <ellipse cx="59.5" cy="31.5" rx="2" ry="1.4" fill="#3B1829"/>
+              <ellipse class="tm-bus-light" cx="69.5" cy="36.5" rx="2.3" ry="1.8" fill="#FEF08A"/>
+              <path d="M18.5 44 A6.5 6.5 0 0 1 31.5 44 Z" fill="#831843"/>
+              <path d="M52.5 44 A6.5 6.5 0 0 1 65.5 44 Z" fill="#831843"/>
+            </g>
+            <g class="tm-bus-wheel">
+              <circle cx="25" cy="44.5" r="5.3" fill="#3B1829" stroke="#FFFFFF" stroke-width="2"/>
+              <line x1="25" y1="40.8" x2="25" y2="48.2" stroke="#FFD000" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="21.3" y1="44.5" x2="28.7" y2="44.5" stroke="#FFD000" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <g class="tm-bus-wheel">
+              <circle cx="59" cy="44.5" r="5.3" fill="#3B1829" stroke="#FFFFFF" stroke-width="2"/>
+              <line x1="59" y1="40.8" x2="59" y2="48.2" stroke="#FFD000" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="55.3" y1="44.5" x2="62.7" y2="44.5" stroke="#FFD000" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
           </svg>
         </div>
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2.5">
-            <h1 class="text-2xl sm:text-3xl font-black tracking-wide truncate leading-tight">桃小巴控管</h1>
-            <span class="hidden sm:inline text-[11px] font-extrabold tracking-widest bg-white/15 px-2.5 py-0.5 rounded-full text-pink-100">TAOYUAN MINIBUS</span>
+            <!-- 設計感流光動態「桃小巴控管」主標誌 -->
+            <div class="tm-brand-title-wrap">
+              <i class="fa-solid fa-sparkles text-[#FFD000] text-xs sm:text-sm tm-sparkle-icon"></i>
+              <h1 class="tm-brand-title-text text-xl sm:text-3xl font-black truncate leading-tight">桃小巴控管</h1>
+            </div>
+            <span class="hidden sm:inline text-[11px] font-extrabold tracking-widest bg-white/15 px-2.5 py-0.5 rounded-full text-pink-100 border border-white/20">TAOYUAN MINIBUS</span>
             <span id="role-badge-header" class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-[#FFD000] text-[#78350F] shadow-xs whitespace-nowrap">
               未登入
             </span>
-            <span id="header-cloud-status" title="請於 firebase-config.js 填入 Firebase 設定以啟用雲端同步" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/15 text-pink-100 border border-white/25 whitespace-nowrap">
+            <span id="header-cloud-status" title="請於 Firebase 設定填入 API Key 以啟用雲端同步" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/15 text-pink-100 border border-white/25 whitespace-nowrap">
               <i class="fa-solid fa-hard-drive"></i>
               <span>本機模式</span>
             </span>
@@ -422,7 +685,7 @@
             <input
               id="search-route-input"
               type="text"
-              oninput="renderControlTable()"
+              oninput="onControlFilterChange()"
               placeholder="搜尋路線或客運廠商..."
               class="pl-8 pr-3 py-2 text-xs sm:text-sm border-2 border-pink-200 rounded-xl focus:outline-none focus:border-[#C81D66] w-full sm:w-52"
             />
@@ -430,7 +693,7 @@
 
           <select
             id="filter-vendor-select"
-            onchange="renderControlTable()"
+            onchange="onControlFilterChange()"
             class="px-3 py-2 text-xs sm:text-sm font-medium border-2 border-pink-200 rounded-xl bg-white text-slate-700 focus:outline-none focus:border-[#C81D66]"
           >
             <option value="ALL">所有客運廠商</option>
@@ -438,7 +701,7 @@
 
           <select
             id="filter-status-select"
-            onchange="renderControlTable()"
+            onchange="onControlFilterChange()"
             class="px-3 py-2 text-xs sm:text-sm font-medium border-2 border-pink-200 rounded-xl bg-white text-slate-700 focus:outline-none focus:border-[#C81D66]"
           >
             <option value="ALL">所有評估狀態</option>
@@ -446,6 +709,20 @@
             <option value="CONFIRMED">✅ 已確認進入審查會</option>
             <option value="OBSERVE">⚪ 未達送審條件</option>
           </select>
+
+          <div class="flex items-center gap-1.5 bg-pink-50/70 px-2.5 py-1.5 rounded-xl border border-pink-200 text-xs">
+            <span class="font-bold text-[#9D174D] whitespace-nowrap">每頁顯示</span>
+            <select
+              id="control-page-size"
+              onchange="onControlPageSizeChange()"
+              class="px-2 py-1 rounded-lg border border-pink-300 bg-white font-extrabold text-[#831843] focus:outline-none focus:border-[#C81D66]"
+            >
+              <option value="10" selected>10 條</option>
+              <option value="30">30 條</option>
+              <option value="50">50 條</option>
+              <option value="100">100 條</option>
+            </select>
+          </div>
         </div>
 
         <!-- Batch Set Interval -->
@@ -518,6 +795,14 @@
               <!-- Populated dynamically -->
             </tbody>
           </table>
+        </div>
+
+        <!-- Control Table Pagination Bar -->
+        <div id="control-pagination-bar" class="px-4 sm:px-5 py-3 bg-pink-50/50 border-t border-pink-200 flex flex-wrap items-center justify-between gap-3 text-xs no-print">
+          <div id="control-pagination-info" class="font-bold text-slate-600">顯示第 0 - 0 條，共 0 條路線</div>
+          <div id="control-pagination-controls" class="flex items-center gap-1.5">
+            <!-- Populated dynamically -->
+          </div>
         </div>
       </div>
 
@@ -611,29 +896,35 @@
         <!-- Left 2 Columns: Per-Shift Passenger Count Entry -->
         <div class="lg:col-span-2 bg-white rounded-3xl p-4 sm:p-6 shadow-xs border-2 border-pink-200 space-y-5 min-w-0">
           <!-- Route & Date Picker -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 tm-dashed-pink pb-4">
-            <div>
-              <label class="block text-xs font-extrabold text-[#9D174D] mb-1.5">1. 選擇填報路線</label>
-              <select
-                id="vendor-route-select"
-                onchange="loadVendorRouteDateData()"
-                class="w-full px-3.5 py-2.5 text-sm border-2 border-pink-200 rounded-2xl bg-pink-50/40 font-bold text-slate-800 focus:bg-white focus:outline-none focus:border-[#C81D66]"
-              >
-                <!-- Populated dynamically -->
-              </select>
+          <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 tm-dashed-pink pb-4">
+            <div class="min-w-0">
+              <label for="vendor-route-select" class="block text-xs font-extrabold text-[#9D174D] mb-1.5">1. 選擇填報路線</label>
+              <div class="relative w-full">
+                <select
+                  id="vendor-route-select"
+                  onchange="loadVendorRouteDateData()"
+                  class="w-full h-[46px] pl-3.5 pr-9 text-sm border-2 border-pink-200 rounded-2xl bg-pink-50/40 font-bold text-slate-800 focus:bg-white focus:outline-none focus:border-[#C81D66] transition"
+                >
+                  <!-- Populated dynamically -->
+                </select>
+                <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-pink-400 text-xs pointer-events-none"></i>
+              </div>
               <div id="vendor-route-spec-hint" class="text-[11px] text-[#C81D66] font-bold mt-1.5">
                 <!-- Route schedule summary -->
               </div>
             </div>
-            <div>
-              <label class="block text-xs font-extrabold text-[#9D174D] mb-1.5">2. 選擇填報營運日期</label>
-              <input
-                id="vendor-date-input"
-                type="date"
-                value="2026-12-01"
-                onchange="loadVendorRouteDateData()"
-                class="w-full px-3.5 py-2.5 text-sm border-2 border-pink-200 rounded-2xl bg-pink-50/40 font-bold text-slate-800 focus:bg-white focus:outline-none focus:border-[#C81D66]"
-              />
+            <div class="min-w-0">
+              <label for="vendor-date-input" class="block text-xs font-extrabold text-[#9D174D] mb-1.5">2. 選擇填報營運日期</label>
+              <div class="relative w-full">
+                <input
+                  id="vendor-date-input"
+                  type="date"
+                  value="2026-12-01"
+                  onchange="loadVendorRouteDateData()"
+                  class="w-full h-[46px] pl-3.5 pr-9 text-sm border-2 border-pink-200 rounded-2xl bg-pink-50/40 font-bold text-slate-800 focus:bg-white focus:outline-none focus:border-[#C81D66] transition"
+                />
+                <i class="fa-regular fa-calendar absolute right-3.5 top-1/2 -translate-y-1/2 text-pink-400 text-xs pointer-events-none"></i>
+              </div>
             </div>
           </div>
 
@@ -869,383 +1160,7 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: 路線基本資料 & 自訂班次時刻表編輯器 (ORGANIZER & ADMIN)       -->
-  <!-- ===================================================================== -->
-  <div id="modal-route-config" class="fixed inset-0 bg-pink-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-3xl w-full shadow-2xl border-2 border-pink-200 overflow-hidden my-auto">
-      <div class="bg-[#C81D66] text-white px-5 py-4 flex items-center justify-between border-b-4 border-[#FFD000]">
-        <div class="flex items-center gap-2.5">
-          <i class="fa-solid fa-route text-[#FFD000] text-lg"></i>
-          <h3 id="route-modal-title" class="font-black text-base">新增 / 編輯桃小巴路線與班次時刻</h3>
-        </div>
-        <button onclick="closeRouteConfigModal()" class="text-pink-200 hover:text-white p-1">
-          <i class="fa-solid fa-xmark text-xl"></i>
-        </button>
-      </div>
-
-      <form onsubmit="saveRouteConfig(event)" class="p-4 sm:p-6 space-y-5 text-sm max-h-[82vh] overflow-y-auto">
-        <input type="hidden" id="rc-id" />
-
-        <!-- 基本路線資訊 -->
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-          <div>
-            <label class="block text-xs font-extrabold text-[#9D174D] mb-1">路線編號 *</label>
-            <input id="rc-code" type="text" required placeholder="例: T512" class="w-full px-3 py-2 text-sm font-bold border-2 border-pink-200 rounded-xl focus:outline-none focus:border-[#C81D66]" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-extrabold text-[#9D174D] mb-1">路線名稱 *</label>
-            <input id="rc-name" type="text" required placeholder="例: 桃小巴九億線" class="w-full px-3 py-2 text-sm font-bold border-2 border-pink-200 rounded-xl focus:outline-none focus:border-[#C81D66]" />
-          </div>
-          <div>
-            <label class="block text-xs font-extrabold text-[#9D174D] mb-1">單趟公里數 (km) *</label>
-            <input id="rc-km" type="number" inputmode="decimal" step="0.1" min="0.1" required placeholder="例: 12.5" class="w-full px-3 py-2 text-sm font-bold border-2 border-pink-200 rounded-xl focus:outline-none focus:border-[#C81D66]" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-extrabold text-[#9D174D] mb-1">營運客運廠商 *</label>
-            <select id="rc-vendor" required class="w-full px-3 py-2 text-sm font-bold border-2 border-pink-200 rounded-xl bg-white focus:outline-none focus:border-[#C81D66]">
-              <!-- Populated from vendor accounts -->
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-extrabold text-[#9D174D] mb-1">路線備註說明</label>
-            <input id="rc-note" type="text" placeholder="例: 免費市民公車，08:00~22:00" class="w-full px-3 py-2 text-sm border-2 border-pink-200 rounded-xl focus:outline-none focus:border-[#C81D66]" />
-          </div>
-        </div>
-
-        <!-- 自訂班次時刻產生器（預設 08:00 至 22:00，每 30 分鐘一班） -->
-        <div class="p-4 rounded-2xl bg-yellow-50/80 border-2 border-[#FFD000] space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-xs sm:text-sm font-black text-amber-950 flex items-center gap-1.5">
-              <i class="fa-solid fa-wand-sparkles text-[#C81D66]"></i>
-              快速批次產生班表（預設 08:00 至 22:00，每 30 分鐘一班）
-            </h4>
-            <span id="rc-schedule-count-badge" class="px-2.5 py-0.5 rounded-full bg-[#C81D66] text-white text-xs font-extrabold">共 0 班</span>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 items-end text-xs">
-            <div>
-              <label class="block font-bold text-amber-900 mb-1">首班起始時間</label>
-              <input id="gen-start-time" type="time" value="08:00" class="w-full px-2.5 py-2 border border-amber-300 rounded-xl bg-white font-bold" />
-            </div>
-            <div>
-              <label class="block font-bold text-amber-900 mb-1">末班結束時間</label>
-              <input id="gen-end-time" type="time" value="22:00" class="w-full px-2.5 py-2 border border-amber-300 rounded-xl bg-white font-bold" />
-            </div>
-            <div>
-              <label class="block font-bold text-amber-900 mb-1">班距（分鐘）</label>
-              <input id="gen-interval-min" type="number" min="5" max="240" value="30" class="w-full px-2.5 py-2 border border-amber-300 rounded-xl bg-white font-bold" />
-            </div>
-            <div>
-              <button
-                type="button"
-                onclick="generateScheduleFromInputs()"
-                class="w-full py-2 px-3 rounded-xl bg-[#C81D66] hover:bg-[#A81654] text-white font-extrabold transition shadow-xs"
-              >
-                <i class="fa-solid fa-bolt mr-1"></i>套用產生班表
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 逐班自訂時刻列表（可自由修改起訖時間、新增單一班次、刪除任一班次） -->
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h4 class="text-xs sm:text-sm font-black text-[#831843]">
-              各班次發車時段明細（可自由微調每班幾點至幾點，或增減班次）
-            </h4>
-            <button
-              type="button"
-              onclick="addDraftShiftRow()"
-              class="px-3 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-[#9D174D] text-xs font-extrabold transition flex items-center gap-1"
-            >
-              <i class="fa-solid fa-plus"></i>
-              <span>新增單一班次</span>
-            </button>
-          </div>
-
-          <div class="border-2 border-pink-100 rounded-2xl max-h-60 overflow-y-auto p-2.5 bg-pink-50/30 space-y-2" id="rc-schedule-editor-list">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-
-        <div class="pt-3 flex flex-wrap items-center justify-between gap-2 border-t-2 border-pink-100">
-          <button
-            id="btn-delete-route-in-modal"
-            type="button"
-            onclick="requestDeleteRouteFromModal()"
-            class="hidden px-4 py-2 rounded-xl text-xs font-extrabold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition"
-          >
-            <i class="fa-solid fa-trash mr-1"></i>刪除此路線
-          </button>
-          <div class="flex items-center gap-2 ml-auto">
-            <button type="button" onclick="closeRouteConfigModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">
-              取消
-            </button>
-            <button type="submit" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-[#C81D66] hover:bg-[#A81654] text-white shadow-md transition">
-              儲存路線與班表設定
-            </button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: 智慧輸入 (截圖 / PDF / Excel 辨識與公式樣板匯入)               -->
-  <!-- ===================================================================== -->
-  <div id="modal-smart-input" class="fixed inset-0 bg-pink-950/65 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-3xl w-full shadow-2xl border-2 border-pink-200 overflow-hidden my-auto">
-      <div class="bg-gradient-to-r from-[#C81D66] to-[#9D174D] text-white px-5 py-4 flex items-center justify-between border-b-4 border-[#FFD000]">
-        <div class="flex items-center gap-2.5">
-          <i class="fa-solid fa-wand-magic-sparkles text-[#FFD000] text-lg"></i>
-          <div>
-            <h3 class="font-black text-base">桃小巴智慧輸入（截圖 / Excel / PDF 辨識）</h3>
-            <p class="text-[11px] text-pink-100">上傳運量表截圖、PDF 或 Excel 報表，自動辨識客運廠商、路線與各班次載客人次</p>
-          </div>
-        </div>
-        <button onclick="closeSmartInputModal()" class="text-pink-200 hover:text-white p-1">
-          <i class="fa-solid fa-xmark text-xl"></i>
-        </button>
-      </div>
-
-      <div class="p-5 space-y-4 max-h-[82vh] overflow-y-auto text-sm">
-        <!-- Target Vendor, Route & Date Selection -->
-        <div class="p-3.5 rounded-2xl bg-pink-50 border border-pink-200 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div>
-            <label for="smart-vendor-select" class="block font-extrabold text-pink-800 mb-1">客運廠商</label>
-            <select
-              id="smart-vendor-select"
-              onchange="onSmartVendorSelectChange()"
-              class="w-full px-3 py-2 border border-pink-300 rounded-xl bg-white font-bold text-[#831843] disabled:bg-pink-100/60 disabled:text-pink-900 focus:outline-none focus:border-[#C81D66]"
-            ></select>
-          </div>
-          <div>
-            <label for="smart-route-select" class="block font-extrabold text-pink-800 mb-1">目標路線</label>
-            <select
-              id="smart-route-select"
-              onchange="onSmartTargetChanged()"
-              class="w-full px-3 py-2 border border-pink-300 rounded-xl bg-white font-bold text-[#831843] focus:outline-none focus:border-[#C81D66]"
-            ></select>
-          </div>
-          <div>
-            <label for="smart-date-input" class="block font-extrabold text-pink-800 mb-1">預設匯入日期</label>
-            <input
-              id="smart-date-input"
-              type="date"
-              onchange="onSmartTargetChanged()"
-              class="w-full px-3 py-2 border border-pink-300 rounded-xl bg-white font-mono font-bold text-[#831843] focus:outline-none focus:border-[#C81D66]"
-            />
-          </div>
-        </div>
-
-        <div id="smart-empty-routes-hint" class="hidden p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-xs sm:text-sm font-bold text-amber-900 flex items-center gap-2.5">
-          <i class="fa-solid fa-circle-info text-amber-600 text-base shrink-0"></i>
-          <span id="smart-empty-routes-hint-text">目前尚未建立任何路線與班表，請先由主辦機關或管理員點擊「新增路線/班表」建立路線後再進行智慧匯入。</span>
-        </div>
-
-        <!-- File Upload Dropzone -->
-        <label
-          for="smart-file-input"
-          id="smart-dropzone"
-          class="block border-2 border-dashed border-pink-300 hover:border-[#C81D66] bg-pink-50/30 hover:bg-pink-50/70 rounded-2xl p-6 text-center cursor-pointer transition"
-        >
-          <input
-            id="smart-file-input"
-            type="file"
-            accept=".xlsx,.xls,.csv,.pdf,image/*"
-            onchange="handleSmartFileSelected(event)"
-            class="hidden"
-          />
-          <div class="w-12 h-12 rounded-2xl bg-[#FFD000] text-[#78350F] flex items-center justify-center mx-auto mb-2.5 text-xl shadow-xs">
-            <i class="fa-solid fa-cloud-arrow-up"></i>
-          </div>
-          <div class="font-black text-[#831843] text-sm">點擊選擇或拖曳檔案至此上傳辨識</div>
-          <div class="text-xs text-slate-500 mt-1">
-            支援格式：<strong>Excel (.xlsx / .xls / .csv)</strong>（含客運廠商、路線編號、路線名稱、單趟里程、班次）、<strong>截圖照片</strong>、<strong>PDF 文件</strong>
-          </div>
-        </label>
-
-        <!-- Loading Indicator -->
-        <div id="smart-loading-box" class="hidden p-5 rounded-2xl bg-yellow-50 border-2 border-[#FFD000] text-center space-y-2">
-          <div class="inline-flex items-center gap-2 text-[#9D174D] font-black text-sm animate-pulse-soft">
-            <i class="fa-solid fa-spinner fa-spin text-lg text-[#C81D66]"></i>
-            <span id="smart-loading-text">正在智慧辨識檔案中的客運廠商、路線與各班次載客人次，請稍候...</span>
-          </div>
-        </div>
-
-        <!-- Recognition Result Preview -->
-        <div id="smart-preview-section" class="hidden space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-xs sm:text-sm font-black text-emerald-800 flex items-center gap-1.5">
-              <i class="fa-solid fa-circle-check text-emerald-600"></i>
-              <span id="smart-result-summary">辨識完成！請確認以下對應結果：</span>
-            </h4>
-            <!-- Multi-date Excel selector (shown if Excel contains multiple date columns) -->
-            <div id="smart-excel-date-picker-wrap" class="hidden flex items-center gap-1.5 text-xs">
-              <span class="font-bold text-slate-600">選擇預覽日期欄：</span>
-              <select id="smart-excel-date-select" onchange="onSmartExcelDateSelectChange()" class="px-2.5 py-1 border border-pink-300 rounded-lg bg-white font-bold text-[#831843]"></select>
-            </div>
-          </div>
-
-          <!-- Detected Routes & Bus Operator Assignment Bar -->
-          <div id="smart-detected-routes-bar" class="flex flex-wrap gap-2">
-            <!-- Populated dynamically -->
-          </div>
-
-          <div class="table-scroll-x border-2 border-pink-100 rounded-2xl max-h-64 overflow-y-auto">
-            <table class="w-full min-w-[600px] text-left border-collapse text-xs">
-              <thead class="sticky top-0 bg-pink-50 text-[#831843] font-extrabold border-b border-pink-200">
-                <tr>
-                  <th class="py-2 px-3">客運廠商</th>
-                  <th class="py-2 px-3">路線</th>
-                  <th class="py-2 px-3 text-center">班次</th>
-                  <th class="py-2 px-3">發車時段</th>
-                  <th class="py-2 px-3">檔案辨識來源</th>
-                  <th class="py-2 px-3 text-center">辨識載客人次</th>
-                </tr>
-              </thead>
-              <tbody id="smart-preview-tbody" class="divide-y divide-pink-100">
-                <!-- Populated dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-pink-50/70 px-5 py-3.5 border-t border-pink-200 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="closeSmartInputModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-pink-100">
-            關閉
-          </button>
-          <button id="btn-smart-export-template" type="button" onclick="downloadExcelTemplate()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-300 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-file-excel"></i>
-            <span>匯出範本</span>
-          </button>
-        </div>
-        <div class="flex items-center gap-2">
-          <button
-            id="btn-apply-smart-all-dates"
-            type="button"
-            onclick="applySmartAllExcelDates()"
-            class="hidden px-4 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs transition"
-          >
-            <i class="fa-solid fa-layer-group mr-1"></i>一次匯入 Excel 全部日期
-          </button>
-          <button
-            id="btn-apply-smart-result"
-            type="button"
-            disabled
-            onclick="applySmartSingleDateResult()"
-            class="px-5 py-2.5 rounded-xl text-xs font-black bg-[#C81D66] hover:bg-[#A81654] disabled:opacity-40 text-white shadow-xs transition"
-          >
-            <i class="fa-solid fa-check mr-1"></i>確認填入當日班表
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: 評估門檻設定 (ADMIN & ORGANIZER ONLY)                        -->
-  <!-- ===================================================================== -->
-  <div id="modal-rules" class="fixed inset-0 bg-pink-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border-2 border-pink-200 overflow-hidden my-auto">
-      <div class="bg-[#C81D66] text-white px-5 py-4 flex items-center justify-between border-b-4 border-[#FFD000]">
-        <div class="flex items-center gap-2.5">
-          <i class="fa-solid fa-sliders text-[#FFD000]"></i>
-          <h3 class="font-black text-base">桃小巴審查會雙目標評估門檻設定</h3>
-        </div>
-        <button onclick="closeRuleModal()" class="text-pink-200 hover:text-white p-1">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-      </div>
-
-      <div class="p-5 space-y-4 text-sm">
-        <div class="p-3.5 rounded-2xl bg-pink-50 border border-pink-200 text-xs text-[#7A1C46] space-y-1">
-          <div class="font-extrabold text-[#9D174D]"><i class="fa-solid fa-square-root-variable mr-1"></i>指標計算公式：</div>
-          <div>• <strong>平均班次載客數</strong> ＝ 評估區間總載客人次 ÷ 評估區間總班次</div>
-          <div>• <strong>空駛率</strong> ＝ 評估區間「搭乘人次為零之班次數」 ÷ 評估區間總班次 × 100%</div>
-          <div>• <strong>人均補助</strong> ＝ (班次數 × 核定里程 × 平均每公里合理成本) ÷ 搭乘總人次 <span class="text-sky-700 font-bold">（僅供顯示，暫不納入評估依據）</span></div>
-        </div>
-
-        <!-- Target A -->
-        <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 space-y-3">
-          <div class="font-extrabold text-xs text-emerald-950 flex items-center gap-1.5">
-            <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white">目標值 A</span>
-            <span>高載客・低空駛 ➔ 符合進入審查會條件</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div>
-              <label class="block font-bold text-emerald-900 mb-1">平均班次載客數 大於 (&gt;)</label>
-              <div class="flex items-center gap-1.5">
-                <input id="rule-a-pax" type="number" inputmode="decimal" step="0.1" class="w-full px-3 py-2 rounded-xl border border-emerald-300 font-bold bg-white" />
-                <span class="shrink-0 font-bold">人/班</span>
-              </div>
-            </div>
-            <div>
-              <label class="block font-bold text-emerald-900 mb-1">同時 空駛率 小於 (&lt;)</label>
-              <div class="flex items-center gap-1.5">
-                <input id="rule-a-empty" type="number" inputmode="decimal" step="1" class="w-full px-3 py-2 rounded-xl border border-emerald-300 font-bold bg-white" />
-                <span class="shrink-0 font-bold">%</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Target B -->
-        <div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-200 space-y-3">
-          <div class="font-extrabold text-xs text-rose-950 flex items-center gap-1.5">
-            <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white">目標值 B</span>
-            <span>低載客・高空駛 ➔ 符合進入審查會條件</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div>
-              <label class="block font-bold text-rose-900 mb-1">平均班次載客數 小於 (&lt;)</label>
-              <div class="flex items-center gap-1.5">
-                <input id="rule-b-pax" type="number" inputmode="decimal" step="0.1" class="w-full px-3 py-2 rounded-xl border border-rose-300 font-bold bg-white" />
-                <span class="shrink-0 font-bold">人/班</span>
-              </div>
-            </div>
-            <div>
-              <label class="block font-bold text-rose-900 mb-1">同時 空駛率 大於 (&gt;)</label>
-              <div class="flex items-center gap-1.5">
-                <input id="rule-b-empty" type="number" inputmode="decimal" step="1" class="w-full px-3 py-2 rounded-xl border border-rose-300 font-bold bg-white" />
-                <span class="shrink-0 font-bold">%</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Per-Capita Subsidy Reference Setting -->
-        <div class="p-4 rounded-2xl bg-sky-50 border-2 border-sky-200 space-y-3">
-          <div class="font-extrabold text-xs text-sky-950 flex flex-wrap items-center gap-1.5">
-            <span class="px-2 py-0.5 rounded-full bg-sky-600 text-white">人均補助設定</span>
-            <span>各路線計算後僅供顯示，暫不納入審查會評估依據</span>
-          </div>
-          <div class="text-xs">
-            <label for="rule-cost-per-km" class="block font-bold text-sky-900 mb-1">平均每公里合理成本（預設 47.567 元）</label>
-            <div class="flex items-center gap-1.5">
-              <input id="rule-cost-per-km" type="number" inputmode="decimal" step="0.001" min="0" class="w-full px-3 py-2 rounded-xl border border-sky-300 font-bold bg-white" />
-              <span class="shrink-0 font-bold text-sky-900">元 / 公里</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-pink-50/70 px-5 py-3.5 border-t border-pink-200 flex items-center justify-end gap-2">
-        <button onclick="closeRuleModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-pink-100">取消</button>
-        <button onclick="saveRuleModal()" class="px-5 py-2 rounded-xl text-xs font-black bg-[#C81D66] hover:bg-[#A81654] text-white shadow-xs">
-          儲存並重新評估
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 4: 後台設定 (廠商路線指派：主辦機關 & 管理員 / 帳戶密碼：僅管理員) -->
+  <!-- MODAL 4: 後台設定 (雙分頁：各身分帳戶與密碼管理 / 路線編號與名稱)        -->
   <!-- ===================================================================== -->
   <div id="modal-accounts" class="fixed inset-0 bg-pink-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-3xl w-full shadow-2xl border-2 border-pink-200 overflow-hidden my-auto">
@@ -1253,8 +1168,8 @@
         <div class="flex items-center gap-2.5">
           <i class="fa-solid fa-user-shield text-[#FFD000] text-lg"></i>
           <div>
-            <h3 id="account-modal-title" class="font-black text-base">後台設定（帳戶密碼與廠商路線管理）</h3>
-            <p id="account-modal-subtitle" class="text-[11px] text-pink-200">管理員可設定各身分帳戶密碼並指派客運廠商負責路線；主辦機關僅可指派廠商負責路線</p>
+            <h3 id="account-modal-title" class="font-black text-base">後台設定</h3>
+            <p id="account-modal-subtitle" class="text-[11px] text-pink-200">管理員與主辦機關可管理路線與密碼；客運廠商可修改自身登入密碼</p>
           </div>
         </div>
         <button onclick="closeAccountModal()" class="text-pink-200 hover:text-white p-1">
@@ -1262,15 +1177,84 @@
         </button>
       </div>
 
-      <div class="p-5 space-y-6 max-h-[76vh] overflow-y-auto">
-        <!-- SECTION A: 客運廠商負責路線設定 (ADMIN & ORGANIZER) -->
-        <div id="section-vendor-routes" class="space-y-3">
+      <!-- 後台雙分頁導覽列 -->
+      <div class="px-5 pt-3.5 pb-2.5 bg-pink-50/70 border-b border-pink-200 flex flex-wrap items-center gap-2">
+        <button
+          id="acc-tab-btn-passwords"
+          type="button"
+          onclick="switchAccountModalTab('passwords')"
+          class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-black transition flex items-center gap-1.5 bg-[#C81D66] text-white shadow-xs"
+        >
+          <i class="fa-solid fa-key"></i>
+          <span>各身分帳戶與密碼管理</span>
+        </button>
+        <button
+          id="acc-tab-btn-routes"
+          type="button"
+          onclick="switchAccountModalTab('routes')"
+          class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-[#9D174D] border border-pink-200 hover:bg-pink-100"
+        >
+          <i class="fa-solid fa-route"></i>
+          <span>路線編號與名稱</span>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-5 max-h-[70vh] overflow-y-auto">
+        <!-- TAB 1: 各身分帳戶與密碼管理 (管理員全部；主辦機關／廠商修改自身密碼) -->
+        <div id="section-account-passwords" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs sm:text-sm font-black text-[#831843] flex items-center gap-1.5">
+              <i class="fa-solid fa-key text-[#C81D66]"></i>
+              <span id="acc-pass-heading">各身分帳戶與密碼管理（初始預設密碼皆為 0000）</span>
+            </h4>
+            <span id="acc-pass-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">管理員權限</span>
+          </div>
+
+          <div class="table-scroll-x border-2 border-pink-100 rounded-2xl">
+            <table class="w-full min-w-[460px] text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-pink-50 text-[#831843] text-xs font-extrabold border-b border-pink-200">
+                  <th class="py-2.5 px-3">身分類別</th>
+                  <th class="py-2.5 px-3">名稱 / 客運廠商</th>
+                  <th class="py-2.5 px-3">登入密碼</th>
+                  <th class="py-2.5 px-3 text-center">操作</th>
+                </tr>
+              </thead>
+              <tbody id="accounts-table-body" class="divide-y divide-pink-100">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Add New Account (ADMIN ONLY) -->
+          <div id="admin-add-account-box" class="p-4 rounded-2xl bg-pink-50/60 border-2 border-pink-200 space-y-3">
+            <h4 class="text-xs font-black text-[#831843] flex items-center gap-1.5">
+              <i class="fa-solid fa-user-plus text-[#C81D66]"></i>
+              新增登入帳戶與密碼
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 text-xs">
+              <select id="new-acc-role" class="sm:col-span-3 px-3 py-2 border border-pink-300 rounded-xl bg-white font-bold text-slate-800">
+                <option value="vendor">客運廠商</option>
+                <option value="organizer">主辦機關</option>
+                <option value="admin">管理員</option>
+              </select>
+              <input id="new-acc-name" type="text" placeholder="帳戶或客運名稱（例：中壢客運）" class="sm:col-span-5 px-3 py-2 border border-pink-300 rounded-xl bg-white font-medium" />
+              <input id="new-acc-pass" type="text" value="0000" placeholder="密碼" class="sm:col-span-2 px-3 py-2 border border-pink-300 rounded-xl bg-white font-mono font-bold" />
+              <button onclick="addNewIdentity()" class="sm:col-span-2 px-3 py-2 rounded-xl bg-[#C81D66] hover:bg-[#A81654] text-white font-extrabold transition">
+                新增
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: 路線編號與名稱 (僅管理員 & 主辦機關可見並編輯) -->
+        <div id="section-vendor-routes" class="hidden space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="text-xs sm:text-sm font-black text-[#831843] flex items-center gap-1.5">
               <i class="fa-solid fa-bus text-[#C81D66]"></i>
-              <span>客運廠商負責路線設定（指派各路線之營運客運業主）</span>
+              <span>路線編號與名稱（指派各路線之營運客運業主）</span>
             </h4>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-100 text-[#9D174D]">主辦機關與管理員皆可調整</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-100 text-[#9D174D]">僅管理員與主辦機關可編輯</span>
           </div>
 
           <!-- 各客運廠商目前負責路線總覽 -->
@@ -1311,53 +1295,6 @@
                 <!-- Populated dynamically -->
               </tbody>
             </table>
-          </div>
-        </div>
-
-        <!-- SECTION B: 帳戶與密碼管理 (ADMIN ONLY) -->
-        <div id="section-account-passwords" class="space-y-4 pt-4 border-t-2 border-dashed border-pink-200">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-xs sm:text-sm font-black text-[#831843] flex items-center gap-1.5">
-              <i class="fa-solid fa-key text-[#C81D66]"></i>
-              <span>各身分帳戶與密碼管理（初始預設密碼皆為 0000）</span>
-            </h4>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">僅管理員可編輯</span>
-          </div>
-
-          <div class="table-scroll-x border-2 border-pink-100 rounded-2xl">
-            <table class="w-full min-w-[520px] text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr class="bg-pink-50 text-[#831843] text-xs font-extrabold border-b border-pink-200">
-                  <th class="py-2.5 px-3">身分類別</th>
-                  <th class="py-2.5 px-3">名稱 / 客運廠商</th>
-                  <th class="py-2.5 px-3">登入密碼</th>
-                  <th class="py-2.5 px-3 text-center">操作（儲存 / 刪除）</th>
-                </tr>
-              </thead>
-              <tbody id="accounts-table-body" class="divide-y divide-pink-100">
-                <!-- Populated dynamically -->
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Add New Account (Supports Vendor / Organizer / Admin) -->
-          <div class="p-4 rounded-2xl bg-pink-50/60 border-2 border-pink-200 space-y-3">
-            <h4 class="text-xs font-black text-[#831843] flex items-center gap-1.5">
-              <i class="fa-solid fa-user-plus text-[#C81D66]"></i>
-              新增登入帳戶與密碼
-            </h4>
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 text-xs">
-              <select id="new-acc-role" class="sm:col-span-3 px-3 py-2 border border-pink-300 rounded-xl bg-white font-bold text-slate-800">
-                <option value="vendor">客運廠商</option>
-                <option value="organizer">主辦機關</option>
-                <option value="admin">管理員</option>
-              </select>
-              <input id="new-acc-name" type="text" placeholder="帳戶或客運名稱（例：中壢客運）" class="sm:col-span-5 px-3 py-2 border border-pink-300 rounded-xl bg-white font-medium" />
-              <input id="new-acc-pass" type="text" value="0000" placeholder="密碼" class="sm:col-span-2 px-3 py-2 border border-pink-300 rounded-xl bg-white font-mono font-bold" />
-              <button onclick="addNewIdentity()" class="sm:col-span-2 px-3 py-2 rounded-xl bg-[#C81D66] hover:bg-[#A81654] text-white font-extrabold transition">
-                新增
-              </button>
-            </div>
           </div>
         </div>
       </div>
@@ -1511,10 +1448,20 @@
   <!-- Toast Notification -->
   <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto z-[70] flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Firebase Config (請於此檔案填入您的 Firebase API Key 等設定) -->
-  <script src="./firebase-config.js"></script>
-
   <script>
+    // =========================================================================
+    // 0. FIREBASE CLOUD CONFIG (已修正 authDomain 與 messagingSenderId 開頭多餘的 Y)
+    // =========================================================================
+    window.FIREBASE_CONFIG = window.FIREBASE_CONFIG || {
+      apiKey: "AIzaSyB4rvCIPbh_MV0nm9ti8IPPVgr9LcksR_M",
+      authDomain: "taoyuan-minibus.firebaseapp.com",
+      projectId: "taoyuan-minibus",
+      storageBucket: "taoyuan-minibus.firebasestorage.app",
+      messagingSenderId: "11385167544",
+      appId: "1:11385167544:web:e179576deada01d2fdde4d"
+    };
+    window.FIREBASE_COLLECTION = window.FIREBASE_COLLECTION || "taoyuan_minibus_v4";
+
     // =========================================================================
     // 1. SCHEDULE GENERATOR HELPER (預設 08:00 至 22:00，每 30 分鐘一班)
     // =========================================================================
@@ -1609,6 +1556,13 @@
     let selectedInspectorRouteId = routesData[0]?.id || null;
     let draftRouteSchedule = [];
     let pendingConfirmAction = null;
+
+    // Control Table Pagination State (預設每頁 10 條，避免大量路線造成卡頓)
+    let controlPageSize = 10;
+    let controlCurrentPage = 1;
+
+    // Account Modal Active Tab ('passwords' | 'routes')
+    let accountModalActiveTab = 'passwords';
 
     // Committee Sub-tab, Search, Pagination & Modal State
     let committeeActiveTab = 'ALL';
@@ -1729,7 +1683,7 @@
 
     async function initFirebaseSync() {
       if (!isFirebaseConfigured()) {
-        updateCloudStatusBadge('local', '尚未設定 firebase-config.js，目前以本機 localStorage 運作');
+        updateCloudStatusBadge('local', '尚未設定 Firebase 金鑰，目前以本機 localStorage 運作');
         return;
       }
       if (typeof firebase === 'undefined' || !firebase.firestore) {
@@ -1746,13 +1700,11 @@
         const colName = window.FIREBASE_COLLECTION || 'taoyuan_minibus_v5';
         const colRef = firestoreDb.collection(colName);
 
-        // 初次若雲端尚無資料，自動將目前資料（預設或本機）上傳初始化
         const initialSnap = await colRef.get();
         if (initialSnap.empty) {
           await pushAllStateToFirestore();
         }
 
-        // 即時監聽雲端集合變更，跨裝置自動同步
         colRef.onSnapshot(
           (snapshot) => {
             if (snapshot.metadata && snapshot.metadata.hasPendingWrites) {
@@ -1840,7 +1792,7 @@
       const sel = document.getElementById('login-vendor-select');
       if (!sel) return;
       const vendorIds = identities.filter(i => i.role === 'vendor');
-      sel.innerHTML = vendorIds.map(v => `<option value="${v.id}">${v.vendorName || v.displayName}</option>`).join('');
+      sel.innerHTML = vendorIds.map(v => `<option value="${v.id}">${escapeHtml(v.vendorName || v.displayName)}</option>`).join('');
     }
 
     function onLoginRoleChange() {
@@ -1868,7 +1820,6 @@
         const vendorId = document.getElementById('login-vendor-select').value;
         targetIdentity = identities.find(i => i.id === vendorId && i.password === password);
       } else {
-        // Support multiple admin/organizer accounts if added in backend
         targetIdentity = identities.find(i => i.role === role && i.password === password);
       }
 
@@ -1881,11 +1832,62 @@
       errBox.classList.add('hidden');
       currentUser = targetIdentity;
       document.getElementById('login-password').value = '';
-      document.getElementById('login-screen').classList.add('hidden');
 
-      applyRolePermissions();
-      renderAll();
-      showToast(`歡迎登入桃小巴控管：${currentUser.displayName}`, 'success');
+      // 啟動巴士往前行駛的換場動畫，並在背景僅渲染當前分頁以確保登入流暢不卡頓
+      playBusLoginTransition(currentUser.displayName, () => {
+        document.getElementById('login-screen').classList.add('hidden');
+        populateFilterVendorSelect();
+        updateCommitteeBadge();
+        applyRolePermissions();
+      }, () => {
+        showToast(`歡迎登入桃小巴控管：${currentUser.displayName}`, 'success');
+      });
+    }
+
+    function playBusLoginTransition(displayName, onMidpoint, onComplete) {
+      const overlay = document.getElementById('bus-transition-overlay');
+      const busRunner = document.getElementById('transition-bus-runner');
+      const progressBar = document.getElementById('transition-progress-bar');
+      const welcomeText = document.getElementById('transition-welcome-text');
+
+      if (!overlay || !busRunner || !progressBar) {
+        if (typeof onMidpoint === 'function') onMidpoint();
+        if (typeof onComplete === 'function') onComplete();
+        return;
+      }
+
+      if (welcomeText) {
+        welcomeText.textContent = `歡迎 ${displayName}，正在進入桃小巴控管系統...`;
+      }
+
+      // 重置動畫狀態以便重複登入切換身分時皆能流暢播放
+      busRunner.classList.remove('tm-transition-bus-drive');
+      progressBar.classList.remove('tm-progress-run');
+      overlay.classList.remove('hidden', 'opacity-0');
+      overlay.classList.add('flex', 'opacity-100');
+
+      // 觸發重繪以重新啟動 CSS 動畫
+      void busRunner.offsetWidth;
+      busRunner.classList.add('tm-transition-bus-drive');
+      progressBar.classList.add('tm-progress-run');
+
+      // 動畫播放中途切換背後畫面
+      setTimeout(() => {
+        if (typeof onMidpoint === 'function') onMidpoint();
+      }, 320);
+
+      // 巴士行駛完成後淡出換場層
+      setTimeout(() => {
+        overlay.classList.remove('opacity-100');
+        overlay.classList.add('opacity-0');
+        setTimeout(() => {
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+          busRunner.classList.remove('tm-transition-bus-drive');
+          progressBar.classList.remove('tm-progress-run');
+          if (typeof onComplete === 'function') onComplete();
+        }, 300);
+      }, 1400);
     }
 
     function logoutUser() {
@@ -1949,13 +1951,13 @@
         if (btnSmartInputHeader) btnSmartInputHeader.classList.replace('hidden', 'inline-flex');
         btnRules.classList.replace('hidden', 'inline-flex');
         btnAccounts.classList.replace('hidden', 'inline-flex');
-        if (btnAccountsLabel) btnAccountsLabel.textContent = '後台設定（廠商路線）';
+        if (btnAccountsLabel) btnAccountsLabel.textContent = '後台設定';
         btnExport.classList.replace('hidden', 'inline-flex');
         mainNavBar.classList.remove('hidden');
         switchMainTab('control');
 
       } else {
-        // 客運廠商：只留填報的分頁
+        // 客運廠商：只留填報分頁，並開放後台設定（僅限修改自己密碼，不能新增路線）
         roleBadge.textContent = currentUser.vendorName || currentUser.displayName;
         btnRouteMgmt.classList.add('hidden');
         btnRouteMgmt.classList.remove('inline-flex');
@@ -1965,8 +1967,8 @@
         }
         btnRules.classList.add('hidden');
         btnRules.classList.remove('inline-flex');
-        btnAccounts.classList.add('hidden');
-        btnAccounts.classList.remove('inline-flex');
+        btnAccounts.classList.replace('hidden', 'inline-flex');
+        if (btnAccountsLabel) btnAccountsLabel.textContent = '後台設定（修改密碼）';
         btnExport.classList.add('hidden');
         btnExport.classList.remove('inline-flex');
         mainNavBar.classList.add('hidden');
@@ -2148,6 +2150,23 @@
       badge.textContent = committeeCases.length;
     }
 
+    function onControlFilterChange() {
+      controlCurrentPage = 1;
+      renderControlTable();
+    }
+
+    function onControlPageSizeChange() {
+      const sel = document.getElementById('control-page-size');
+      controlPageSize = parseInt(sel?.value, 10) || 10;
+      controlCurrentPage = 1;
+      renderControlTable();
+    }
+
+    function goToControlPage(pageNum) {
+      controlCurrentPage = Math.max(1, pageNum);
+      renderControlTable();
+    }
+
     function renderControlTable() {
       const tbody = document.getElementById('control-table-body');
       if (!tbody) return;
@@ -2172,7 +2191,6 @@
         return { route, ev };
       });
 
-      // Update KPI cards
       const elTotal = document.getElementById('kpi-total-routes');
       const elElig = document.getElementById('kpi-eligible-routes');
       const elConf = document.getElementById('kpi-confirmed-routes');
@@ -2191,7 +2209,45 @@
         return true;
       });
 
-      if (filtered.length === 0) {
+      // 分頁計算（預設 10 條，可切換 10 / 30 / 50 / 100 條，大幅提升順暢度）
+      const totalCount = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalCount / controlPageSize));
+      if (controlCurrentPage > totalPages) controlCurrentPage = totalPages;
+
+      const startIdx = (controlCurrentPage - 1) * controlPageSize;
+      const endIdx = Math.min(startIdx + controlPageSize, totalCount);
+      const pageItems = filtered.slice(startIdx, endIdx);
+
+      const infoEl = document.getElementById('control-pagination-info');
+      const ctrlEl = document.getElementById('control-pagination-controls');
+      if (infoEl) {
+        infoEl.textContent = totalCount === 0
+          ? '顯示第 0 - 0 條，共 0 條路線'
+          : `顯示第 ${startIdx + 1} - ${endIdx} 條，共 ${totalCount} 條路線（第 ${controlCurrentPage} / ${totalPages} 頁）`;
+      }
+      if (ctrlEl) {
+        let html = `
+          <button onclick="goToControlPage(${controlCurrentPage - 1})" ${controlCurrentPage <= 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-xl border border-pink-200 bg-white hover:bg-pink-50 disabled:opacity-40 font-bold text-[#831843]">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>`;
+        const maxBtn = 5;
+        let pStart = Math.max(1, controlCurrentPage - 2);
+        let pEnd = Math.min(totalPages, pStart + maxBtn - 1);
+        if (pEnd - pStart < maxBtn - 1) pStart = Math.max(1, pEnd - maxBtn + 1);
+        for (let p = pStart; p <= pEnd; p++) {
+          const activeCls = p === controlCurrentPage
+            ? 'bg-[#C81D66] text-white border-[#C81D66]'
+            : 'bg-white text-[#831843] border-pink-200 hover:bg-pink-50';
+          html += `<button onclick="goToControlPage(${p})" class="px-3 py-1.5 rounded-xl border font-extrabold ${activeCls}">${p}</button>`;
+        }
+        html += `
+          <button onclick="goToControlPage(${controlCurrentPage + 1})" ${controlCurrentPage >= totalPages ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-xl border border-pink-200 bg-white hover:bg-pink-50 disabled:opacity-40 font-bold text-[#831843]">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>`;
+        ctrlEl.innerHTML = html;
+      }
+
+      if (pageItems.length === 0) {
         tbody.innerHTML = `
           <tr>
             <td colspan="11" class="py-10 text-center text-slate-400 font-bold">
@@ -2203,7 +2259,7 @@
         return;
       }
 
-      tbody.innerHTML = filtered.map(({ route, ev }) => {
+      tbody.innerHTML = pageItems.map(({ route, ev }) => {
         const isSelected = route.id === selectedInspectorRouteId;
         const rowBg = isSelected ? 'bg-pink-50/90' : 'bg-white hover:bg-pink-50/40';
         const stickyBg = isSelected ? 'bg-pink-50' : 'bg-white';
@@ -2445,7 +2501,6 @@
         route.confirmedAt = nowStr;
         route.confirmedBy = currentUser?.displayName || '主辦機關';
 
-        // 若尚未有「辦理中」案件，建立一筆新審查會案件（保留所有歷史已結案案件）
         const existingPending = committeeCases.find(c => c.routeId === route.id && c.status === 'pending');
         if (!existingPending) {
           const seq = String(committeeCases.length + 1).padStart(3, '0');
@@ -2488,7 +2543,6 @@
         route.confirmedForCommittee = false;
         route.confirmedAt = '';
         route.confirmedBy = '';
-        // 僅撤回尚未結案之「辦理中」案件，已結案之增班／減班紀錄永久保留
         committeeCases = committeeCases.filter(c => !(c.routeId === route.id && c.status === 'pending'));
         showToast(`已撤回「${route.code} ${route.name}」的辦理中送審案件`, 'info');
       }
@@ -2762,7 +2816,6 @@
       const endIdx = Math.min(startIdx + committeePageSize, totalCount);
       const pageItems = filtered.slice(startIdx, endIdx);
 
-      // Update Pagination Bar
       const infoEl = document.getElementById('committee-pagination-info');
       const ctrlEl = document.getElementById('committee-pagination-controls');
       if (infoEl) {
@@ -2804,7 +2857,6 @@
 
       tbody.innerHTML = pageItems.map(c => {
         const stages = Array.isArray(c.stages) ? c.stages : [];
-        const latestStage = stages[stages.length - 1];
         const liveRoute = routesData.find(r => r.id === c.routeId);
         const liveShiftCount = liveRoute ? (liveRoute.schedule || []).length : 0;
 
@@ -2905,7 +2957,6 @@
       }).join('');
     }
 
-    // --- Modal 6: Multi-Stage Case Detail Editor ---
     function openCommitteeDetailModal(caseId) {
       const c = committeeCases.find(item => item.id === caseId);
       if (!c) return;
@@ -3026,7 +3077,6 @@
       showToast(`已儲存案件 ${c.id} 的審查會階段與決議紀錄`, 'success');
     }
 
-    // --- Modal 7: 增班結案 ---
     function openCommitteeIncreaseModal(caseId) {
       const c = committeeCases.find(item => item.id === caseId);
       if (!c) return;
@@ -3087,7 +3137,6 @@
       showToast(`案件 ${c.id} 已完成「增班」並納入結案`, 'success');
     }
 
-    // --- 減班結案（只移出原班次，不刪除既有資料與審查會資料，可隨時恢復） ---
     function requestDecreaseCase(caseId) {
       const c = committeeCases.find(item => item.id === caseId);
       if (!c) return;
@@ -3100,7 +3149,6 @@
             if (!c.backupSchedule && (route.schedule || []).length > 0) {
               c.backupSchedule = JSON.parse(JSON.stringify(route.schedule));
             }
-            // 僅將現行班次移出，完整保留 dailyRecords 與所有審查會資料
             route.schedule = [];
             route.confirmedForCommittee = committeeCases.some(item => item.id !== c.id && item.routeId === route.id && item.status === 'pending');
           }
@@ -3116,7 +3164,6 @@
       );
     }
 
-    // --- 隨時恢復該案原班次 ---
     function requestRestoreCaseShifts(caseId) {
       const c = committeeCases.find(item => item.id === caseId);
       if (!c || !Array.isArray(c.backupSchedule)) return;
@@ -3405,7 +3452,6 @@
       const dropzone = document.getElementById('smart-dropzone');
 
       const isVendorRole = !!(currentUser && currentUser.role === 'vendor');
-      const preferredRouteId = document.getElementById('vendor-route-select')?.value || selectedInspectorRouteId;
       const defaultDate = document.getElementById('vendor-date-input')?.value || '2026-12-01';
       if (dateInput) dateInput.value = defaultDate;
 
@@ -3426,21 +3472,14 @@
 
       if (routeSel) {
         routeSel.disabled = false;
-        if (isVendorRole) {
-          const autoOpt = `<option value="__AUTO__">自動依檔案對應／新增貴公司路線與資料</option>`;
-          const routeOpts = accessibleRoutes
-            .map(r => `<option value="${r.id}">${escapeHtml(r.code)} ${escapeHtml(r.name)} (${escapeHtml(r.vendor)})</option>`)
-            .join('');
-          routeSel.innerHTML = autoOpt + routeOpts;
-          routeSel.value = '__AUTO__';
-        } else {
-          const autoOpt = `<option value="__AUTO__">自動依檔案對應／新增路線與資料</option>`;
-          const routeOpts = accessibleRoutes
-            .map(r => `<option value="${r.id}">${escapeHtml(r.code)} ${escapeHtml(r.name)} (${escapeHtml(r.vendor)})</option>`)
-            .join('');
-          routeSel.innerHTML = autoOpt + routeOpts;
-          routeSel.value = '__AUTO__';
-        }
+        const autoOpt = isVendorRole
+          ? `<option value="__AUTO__">自動依檔案對應／新增貴公司路線與資料</option>`
+          : `<option value="__AUTO__">自動依檔案對應／新增路線與資料</option>`;
+        const routeOpts = accessibleRoutes
+          .map(r => `<option value="${r.id}">${escapeHtml(r.code)} ${escapeHtml(r.name)} (${escapeHtml(r.vendor)})</option>`)
+          .join('');
+        routeSel.innerHTML = autoOpt + routeOpts;
+        routeSel.value = '__AUTO__';
       }
 
       if (emptyHint) {
@@ -3616,7 +3655,7 @@
       let routeNameColIdx = -1;
       let routeKmColIdx = -1;
       let shiftColIdx = -1;
-      const dateColMap = []; // { colIdx, label, isoDate }
+      const dateColMap = [];
 
       headerRow.forEach((cell, colIdx) => {
         if (!cell) return;
@@ -3659,7 +3698,6 @@
         }
       });
 
-      // 相容舊版無標題關鍵字之表格：預設第0欄路線、第1欄班次
       if (routeCodeColIdx === -1 && shiftColIdx === -1 && vendorColIdx === -1 && routeNameColIdx === -1) {
         routeCodeColIdx = 0;
         shiftColIdx = 1;
@@ -3681,7 +3719,6 @@
         return;
       }
 
-      // 依路線編號分組
       const groupsMap = new Map();
       dataRows.forEach((r, rowOffset) => {
         const rawCode = routeCodeColIdx >= 0 ? String(r[routeCodeColIdx] || '').trim() : '';
@@ -3703,7 +3740,6 @@
 
         const firstRowVendor = vendorColIdx >= 0 ? String(groupRows[0].row[vendorColIdx] || '').trim() : '';
 
-        // 若為客運廠商身分，可建立或匯入空白廠商／貴公司負責之路線，不可跨公司操作他家業者路線
         if (isVendorRole) {
           if (existingRoute && existingRoute.vendor !== ownVendor) {
             skippedVendorCount++;
@@ -3762,7 +3798,6 @@
           });
         }
 
-        // 依班次時間配對每一列的函式
         const findMatchedRow = (slot, slotIdx) => {
           const byTime = groupRows.find(entry => {
             const t = normalizeShiftTime(entry.row[shiftColIdx]);
@@ -4165,7 +4200,7 @@
       commitSmartBundleToRoutes(true);
     }
 
-    // 匯出離線填寫專用 Excel 範本（欄位：客運廠商 | 路線編號 | 路線名稱 | 單趟里程(km) | 班次 | M/1~M/月底 | 合計，未填日期保持空白，附填寫說明分頁）
+    // 匯出離線填寫專用 Excel 範本
     function downloadExcelTemplate() {
       const smartModalOpen = !document.getElementById('modal-smart-input')?.classList.contains('hidden');
       const smartRouteVal = smartModalOpen ? document.getElementById('smart-route-select')?.value : null;
@@ -4354,37 +4389,83 @@
     }
 
     function openAccountModal() {
-      if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'organizer')) {
-        showToast('權限不足：僅管理員與主辦機關可存取後台設定', 'error');
+      if (!currentUser) {
+        showToast('請先登入系統', 'error');
         return;
       }
 
       const isAdmin = currentUser.role === 'admin';
+      const canManageRoutes = currentUser.role === 'admin' || currentUser.role === 'organizer';
+
       const titleEl = document.getElementById('account-modal-title');
       const subEl = document.getElementById('account-modal-subtitle');
-      const secVendorRoutes = document.getElementById('section-vendor-routes');
-      const secAccountPasswords = document.getElementById('section-account-passwords');
+      const tabRoutesBtn = document.getElementById('acc-tab-btn-routes');
+      const addAccountBox = document.getElementById('admin-add-account-box');
       const btnReset = document.getElementById('btn-reset-demo-data');
+      const passHeading = document.getElementById('acc-pass-heading');
+      const passBadge = document.getElementById('acc-pass-badge');
 
       if (titleEl) {
-        titleEl.textContent = isAdmin ? '後台設定（帳戶密碼與廠商路線管理）' : '後台設定（客運廠商負責路線指派）';
+        titleEl.textContent = isAdmin
+          ? '後台設定（管理員）'
+          : canManageRoutes
+            ? '後台設定（主辦機關）'
+            : '後台設定（修改個人密碼）';
       }
       if (subEl) {
         subEl.textContent = isAdmin
-          ? '管理員可管理各身分帳戶密碼，並設定各客運廠商負責之路線'
-          : '主辦機關可於此設定哪家客運廠商負責哪條路線（無新增、刪除、編輯帳戶與密碼權限）';
+          ? '管理員可管理所有身分帳戶密碼，並設定各客運廠商負責之路線'
+          : canManageRoutes
+            ? '主辦機關可修改自身登入密碼，並於「路線編號與名稱」指派客運廠商負責路線'
+            : '客運廠商可於此修改貴公司之登入密碼（無新增或修改路線權限）';
       }
-      if (secVendorRoutes) secVendorRoutes.classList.remove('hidden');
-      if (secAccountPasswords) secAccountPasswords.classList.toggle('hidden', !isAdmin);
+      if (passHeading) {
+        passHeading.textContent = isAdmin
+          ? '各身分帳戶與密碼管理（初始預設密碼皆為 0000）'
+          : '個人帳戶密碼設定（修改後下次登入即生效）';
+      }
+      if (passBadge) {
+        passBadge.textContent = isAdmin ? '管理員完整權限' : '僅可修改自身密碼';
+      }
+
+      if (tabRoutesBtn) tabRoutesBtn.classList.toggle('hidden', !canManageRoutes);
+      if (addAccountBox) addAccountBox.classList.toggle('hidden', !isAdmin);
       if (btnReset) btnReset.classList.toggle('hidden', !isAdmin);
 
-      renderVendorRouteAssignments();
-      if (isAdmin) {
-        renderAccountsTable();
+      renderAccountsTable();
+      if (canManageRoutes) {
+        renderVendorRouteAssignments();
       }
+
+      switchAccountModalTab('passwords');
+
       const modal = document.getElementById('modal-accounts');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+    }
+
+    function switchAccountModalTab(tabKey) {
+      const canManageRoutes = currentUser && (currentUser.role === 'admin' || currentUser.role === 'organizer');
+      if (tabKey === 'routes' && !canManageRoutes) {
+        tabKey = 'passwords';
+      }
+      accountModalActiveTab = tabKey;
+
+      const secPasswords = document.getElementById('section-account-passwords');
+      const secRoutes = document.getElementById('section-vendor-routes');
+      const btnPasswords = document.getElementById('acc-tab-btn-passwords');
+      const btnRoutes = document.getElementById('acc-tab-btn-routes');
+
+      if (secPasswords) secPasswords.classList.toggle('hidden', tabKey !== 'passwords');
+      if (secRoutes) secRoutes.classList.toggle('hidden', tabKey !== 'routes');
+
+      const activeCls = 'px-4 py-2 rounded-2xl text-xs sm:text-sm font-black transition flex items-center gap-1.5 bg-[#C81D66] text-white shadow-xs';
+      const inactiveCls = 'px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-[#9D174D] border border-pink-200 hover:bg-pink-100';
+
+      if (btnPasswords) btnPasswords.className = tabKey === 'passwords' ? activeCls : inactiveCls;
+      if (btnRoutes) {
+        btnRoutes.className = (tabKey === 'routes' ? activeCls : inactiveCls) + (canManageRoutes ? '' : ' hidden');
+      }
     }
 
     function closeAccountModal() {
@@ -4592,10 +4673,16 @@
 
     function renderAccountsTable() {
       const tbody = document.getElementById('accounts-table-body');
-      if (!tbody) return;
+      if (!tbody || !currentUser) return;
       const roleLabels = { admin: '管理員', organizer: '主辦機關', vendor: '客運廠商' };
+      const isAdmin = currentUser.role === 'admin';
 
-      tbody.innerHTML = identities.map(acc => {
+      // 管理員可見所有身分帳戶；主辦機關與客運廠商僅能檢視並修改自己的密碼
+      const visibleAccounts = isAdmin
+        ? identities
+        : identities.filter(acc => acc.id === currentUser.id);
+
+      tbody.innerHTML = visibleAccounts.map(acc => {
         const vName = acc.vendorName || acc.displayName;
         const routeCount = acc.role === 'vendor' ? routesData.filter(r => r.vendor === vName).length : 0;
         const subInfo = acc.role === 'vendor' ? `<div class="text-[11px] font-bold text-pink-600">目前負責 ${routeCount} 條路線</div>` : '';
@@ -4616,12 +4703,14 @@
           </td>
           <td class="py-2.5 px-3 text-center">
             <div class="inline-flex items-center gap-1.5">
-              <button onclick="saveIdentityPassword('${acc.id}')" class="px-2.5 py-1 rounded-lg bg-[#C81D66] hover:bg-[#A81654] text-white text-xs font-bold">
-                儲存
+              <button onclick="saveIdentityPassword('${acc.id}')" class="px-3 py-1.5 rounded-lg bg-[#C81D66] hover:bg-[#A81654] text-white text-xs font-bold">
+                儲存密碼
               </button>
-              <button onclick="requestDeleteIdentity('${acc.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">
-                刪除
-              </button>
+              ${isAdmin ? `
+                <button onclick="requestDeleteIdentity('${acc.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">
+                  刪除
+                </button>
+              ` : ''}
             </div>
           </td>
         </tr>
@@ -4630,8 +4719,8 @@
     }
 
     function saveIdentityPassword(id) {
-      if (!currentUser || currentUser.role !== 'admin') {
-        showToast('權限不足：僅管理員可修改帳戶密碼', 'error');
+      if (!currentUser || (currentUser.role !== 'admin' && currentUser.id !== id)) {
+        showToast('權限不足：僅能修改自身帳戶密碼', 'error');
         return;
       }
       const acc = identities.find(i => i.id === id);
@@ -4643,6 +4732,9 @@
         return;
       }
       acc.password = newPass;
+      if (currentUser.id === id) {
+        currentUser.password = newPass;
+      }
       persistAllState();
       showToast(`已更新「${acc.displayName}」的登入密碼`, 'success');
     }
